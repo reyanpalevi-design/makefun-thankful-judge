@@ -25,6 +25,14 @@ When the last page is done, the lamp will still be on.
 
 
 def main() -> None:
+    # The gate, checked before writing: /output/entry.txt must be UTF-8
+    # text of 1 to 1,000 Unicode code points, not only whitespace. If the
+    # text ever drifted outside that, fail loudly instead of shipping
+    # an entry the gate would refuse.
+    if not (1 <= len(TEXT) <= 1000):
+        raise ValueError(f"entry is {len(TEXT)} code points, must be 1-1000")
+    if not TEXT.strip():
+        raise ValueError("entry is only whitespace")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
